@@ -1,12 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Website Title -->
     <title>GitHub Issue Tracker</title>
-
 
     <!-- Daisy UI and Tailwind CSS CDN -->
     <link
@@ -35,10 +34,29 @@
 
     <!-- CSS Links -->
     <link rel="stylesheet" href="./Styles/style.css" />
-</head>
-<body>
+  </head>
+  <body>
+    <section id="login-page" class="w-2/7 mx-auto my-auto mt-20">
+      <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-10 space-y-2">
+        <div class="flex flex-col justify-center items-center space-y-2">
+          <img src="./assets/github-logo.png" alt="">
+          <h2 class="text-2xl font-bold">GitHub Issues Tracker</h2>
+          <h3 class="text-[#64748B]">Sign in to manage your issues</h3>
+        </div>
 
-  <h2>Hello World!</h2>
-    
-</body>
+        <label class="label text-black font-semibold">Username</label>
+        <input id="username" type="text" class="input w-full rounded-md" placeholder="Enter your username" />
+
+        <label class="label text-black font-semibold">Password</label>
+        <input id="password" type="password" class="input w-full rounded-md" placeholder="Password" />
+
+        <button id="login-btn" class="btn btn-primary mt-4">Login</button>
+      </fieldset>
+    </section>
+
+
+
+
+    <script src="./Scripts/login.js"></script>
+  </body>
 </html>
