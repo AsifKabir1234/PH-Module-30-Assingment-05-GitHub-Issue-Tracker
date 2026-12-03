@@ -7,6 +7,9 @@
     <!-- Website Title -->
     <title>GitHub Issue Tracker</title>
 
+    <!-- FavIcon -->
+    <link rel="shortcut icon" href="./assets/github-logo.png" type="image/x-icon">
+
     <!-- Daisy UI and Tailwind CSS CDN -->
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
@@ -36,27 +39,112 @@
     <link rel="stylesheet" href="./Styles/style.css" />
   </head>
   <body>
-    <section id="login-page" class="w-2/7 mx-auto my-auto mt-20">
-      <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-10 space-y-2">
+    <!-- Login Page Related -->
+    <section id="login-page" class="w-2/7 mx-auto my-auto mt-20 hidden">
+      <fieldset
+        class="fieldset bg-base-200 border-base-300 rounded-box border p-10 space-y-2"
+      >
         <div class="flex flex-col justify-center items-center space-y-2">
-          <img src="./assets/github-logo.png" alt="">
+          <img src="./assets/github-logo.png" alt="" />
           <h2 class="text-2xl font-bold">GitHub Issues Tracker</h2>
           <h3 class="text-[#64748B]">Sign in to manage your issues</h3>
         </div>
 
         <label class="label text-black font-semibold">Username</label>
-        <input id="username" type="text" class="input w-full rounded-md" placeholder="Enter your username" />
+        <input
+          id="username"
+          type="text"
+          class="input w-full rounded-md"
+          placeholder="Enter your username"
+        />
 
         <label class="label text-black font-semibold">Password</label>
-        <input id="password" type="password" class="input w-full rounded-md" placeholder="Password" />
+        <input
+          id="password"
+          type="password"
+          class="input w-full rounded-md"
+          placeholder="Password"
+        />
 
         <button id="login-btn" class="btn btn-primary mt-4">Login</button>
       </fieldset>
     </section>
 
+    
+    <!-- Nav Related -->
+    <section id="nav" class="common-part bg-base-300 mb-10 hidden">
 
+      <!-- Navbar Related -->
+      <div class="navbar flex justify-between items-center px-10 py-5">
+        <div class="left flex justify-center items-center gap-2">
+          <img class="w-[50px]" src="./assets/github-logo.png" alt="">
+          <h2 class="text-xl font-bold">GitHub Issues Tracker</h2>
+        </div>
+
+        <div class="rightf flex items-center gap-3">
+          <input class="w-100 p-2" type="text" placeholder="Search issues...">
+          <button class="btn btn-primary">New Issue</button>
+        </div>
+      </div>
+      
+    </section>
+
+
+    <!-- Tabs Related -->
+    <section id="tabs" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center hidden">
+      <div class="flex gap-5">
+        <button id="all-tab" class="active text-xl btn btn-primary px-8 py-2">All</button>
+        <button id="open-tab" class="active text-xl btn px-8 py-2">Open</button>
+        <button id="closed-tab" class="active text-xl btn px-8 py-2">Closed</button>
+      </div>
+    </section>
+
+
+    <!-- Current Tab Details Related -->
+    <section id="current-tab" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center hidden">
+      <div class="flex items-center gap-3">
+        <img class="w-12" src="./assets/Aperture.png" alt="">
+        <div class="space-y-1">
+          <h2 class="text-2xl font-bold"><span id="current-tab-total-number">50</span> Issues</h2>
+          <p>Track and manage your project issues</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <p class="text-lg font-semibold">Open</p>
+        <p class="text-lg font-semibold">Closed</p>
+      </div>
+    </section>
+
+
+
+    <section id="card-container" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4">
+
+      
+      <!-- <div class="space-y-5 p-5 bg-sky-200">
+
+        <div class="flex justify-between items-center">
+          <img class="w-7" src="./assets/Open-Status.png" alt="">
+          <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">HIGH</h3>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold">Fix navigation menu on mobile devices</h2>
+          <p>The navigation menu doesn't collapse properly on mobile devices...</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="bg-orange-300 px-5 py-1 rounded-2xl">BUG</p>
+          <p class="bg-orange-300 px-5 py-1 rounded-2xl">HELP WANTED</p>
+        </div>
+
+      </div> -->
+
+
+    </section>
 
 
     <script src="./Scripts/login.js"></script>
+    <script src="./Scripts/homepage.js"></script>
   </body>
 </html>

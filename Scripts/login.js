@@ -10,8 +10,11 @@ document.getElementById("login-btn").addEventListener("click", () =>{
     const password = getTextFromInputByID("password");
 
     if(username === 'admin' && password === 'admin123'){
-        // document.getElementById("login-page").classList.add("hidden");
-        console.log("Verified");
+        document.getElementById("login-page").classList.add("hidden");
+
+        loadCommonPage();
+        tabButtonActiver("all-tab");
+        currentTabTotalNumberLoader("all");
     }
 
     
