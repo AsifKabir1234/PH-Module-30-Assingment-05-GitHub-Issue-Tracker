@@ -15,6 +15,7 @@ document.getElementById("login-btn").addEventListener("click", () =>{
         loadCommonPage();
         tabButtonActiver("all-tab");
         currentTabTotalNumberLoader("all");
+        currentTabAllCardLoader("all");
     }
 
     

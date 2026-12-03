@@ -2,6 +2,7 @@ loadCommonPage = () => {
     document.getElementById("nav").classList.remove("hidden");
     document.getElementById("tabs").classList.remove("hidden");
     document.getElementById("current-tab").classList.remove("hidden");
+    document.getElementById("card-container").classList.remove("hidden");
 
 }
 
@@ -115,9 +116,102 @@ currentTabAllCardLoader = async(id) =>{
         allData.forEach(element =>{
             labelsLoader(element.labels, element.id);
         })
-
         
     }
+    else if(id === "open"){
+        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+        // console.log(allData);
+
+        const cardContainer = document.getElementById("card-container");
+
+        cardContainer.innerHTML = "";
+
+        allData.forEach(element =>{
+            const card = document.createElement("div");
+
+            card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+            card.innerHTML = 
+            `
+            <div class="flex justify-between items-center">
+                <img class="w-7" src="./assets/Open-Status.png" alt="">
+                <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-xl font-bold">${element.title}</h2>
+                <p>${element.description}</p>
+            </div>
+
+            <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+            </div>
+            `
+
+        // console.log(card);
+
+        if(element.status === "open"){
+            cardContainer.append(card);
+        }
+            
+        })
+
+        allData.forEach(element =>{
+            labelsLoader(element.labels, element.id);
+        })
+    }
+    else if(id === "closed"){
+        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+
+         // console.log(allData);
+
+        const cardContainer = document.getElementById("card-container");
+
+        cardContainer.innerHTML = "";
+
+        allData.forEach(element =>{
+            const card = document.createElement("div");
+
+            card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+            card.innerHTML = 
+            `
+            <div class="flex justify-between items-center">
+                <img class="w-7" src="./assets/Open-Status.png" alt="">
+                <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-xl font-bold">${element.title}</h2>
+                <p>${element.description}</p>
+            </div>
+
+            <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+            </div>
+            `
+
+        // console.log(card);
+
+        if(element.status === "closed"){
+           cardContainer.append(card);
+        }
+
+        // cardContainer.append(card);
+            
+        })
+    }
+    
+    
+
+
+    
 }
 
 currentTabAllCardLoader("all");
@@ -140,10 +234,14 @@ document.getElementById("all-tab").addEventListener("click", () => {
 
 document.getElementById("open-tab").addEventListener("click", () => {
     tabButtonActiver("open-tab");
+
+    currentTabAllCardLoader("open");
 })
 
 document.getElementById("closed-tab").addEventListener("click", () => {
     tabButtonActiver("closed-tab");
+
+    currentTabAllCardLoader("closed");
 })
 
 
