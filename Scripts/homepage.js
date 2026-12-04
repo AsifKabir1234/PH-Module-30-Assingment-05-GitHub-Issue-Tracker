@@ -74,7 +74,23 @@ labelsLoader = (arr, id) => {
     arr.forEach(element => {
         const label = document.createElement("p");
 
-        label.classList.add("bg-orange-300", "px-5", "py-1", "rounded-2xl", "text-sm");
+        if(element === "bug"){
+            label.classList.add("font-semibold", "text-red-500", "bg-red-200", "px-5", "py-1", "rounded-2xl", "text-sm");
+        }
+        else if(element == "help wanted"){
+            label.classList.add("font-semibold", "text-orange-500", "bg-orange-200", "px-5", "py-1", "rounded-2xl", "text-sm");
+        }
+        else if(element == "enhancement"){
+            label.classList.add("font-semibold", "text-sky-900", "bg-sky-400", "px-5", "py-1", "rounded-2xl", "text-sm");
+        }
+        else if(element == "good first issue"){
+            label.classList.add("font-semibold", "text-green-700", "bg-green-300", "px-5", "py-1", "rounded-2xl", "text-sm");
+        }
+        else if(element == "documentation"){
+            label.classList.add("font-semibold", "text-violet-700", "bg-violet-300", "px-5", "py-1", "rounded-2xl", "text-sm");
+        }
+
+        
 
         label.innerText = element.toUpperCase();
 
@@ -116,7 +132,7 @@ setPriorityStyle = (priority, id) =>{
 
 
 
-// Updating - Updated - But still in test 
+// Updating - Updated - But still in test phase
 currentTabAllCardLoader = async(id) =>{
     const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
 
