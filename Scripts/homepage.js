@@ -105,6 +105,12 @@ labelsLoader = (arr, id) => {
 }
 
 
+// Set the current status to each card
+setCurrentCardStatus = (status, id) =>{
+    
+}
+
+
 // Priority Color Set Related 
 setPriorityStyle = (priority, id) =>{
     let currentPriorityID = "card-priority-";
@@ -130,6 +136,32 @@ setPriorityStyle = (priority, id) =>{
 }
 
 
+setCurrentCardStatus = (status, id) =>{
+    // console.log(status, id);
+
+    let currentImageDivID = "card-top-";
+    currentImageDivID += id;
+
+    const currentImageDivELement = document.getElementById(currentImageDivID);
+
+    const image = document.createElement("img");
+
+    image.classList.add("w-7");
+
+    if(status === "open"){
+        image.src = "./assets/Open-Status.png";
+    }
+    else if(status === "closed"){
+        image.src = "./assets/Closed- Status .png";
+    }
+
+    // console.log(currentImageDivELement);
+    // console.log(image);
+
+    currentImageDivELement.prepend(image);
+}
+
+
 
 
 // Updating - Updated - But still in test phase
@@ -145,12 +177,11 @@ currentTabAllCardLoader = async(id) =>{
     allData.forEach(element =>{
         const card = document.createElement("div");
 
-        card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+        card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full", "rounded-xl");
 
         card.innerHTML = 
         `
-        <div class="flex justify-between items-center">
-            <img class="w-7" src="./assets/Open-Status.png" alt="">
+        <div id="card-top-${element.id}" class="flex justify-between items-center">
             <h3 id="card-priority-${element.id}" class="font-semibold px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
         </div>
 
@@ -166,7 +197,9 @@ currentTabAllCardLoader = async(id) =>{
         <hr class="border-gray-400">
 
         <div class="space-y-1">
-          <h2 class="text-lg text-black/60">Issue number <span id="issue-id">${element.id}</span> by <span id="author-name">${element.author}</span></h2>
+          <h2 class="text-lg text-black/60">Issue number <span id="issue-id" class="text-gray-600/85
+             font-bold">${element.id}</span> by <span id="author-name" class="text-gray-600/85
+             font-bold">${element.author}</span></h2>
 
           <h2 class="text-lg text-black/60">Date : <span>${element.createdAt.split("T")[0]}</span></h2>
         </div>
@@ -178,12 +211,7 @@ currentTabAllCardLoader = async(id) =>{
     if(id === "all"){
         cardContainer.append(card);
 
-        labelsLoader(element.labels, element.id);
-
-        setPriorityStyle(element.priority, element.id);
-    }
-    else if(element.status === id){
-        cardContainer.append(card);
+        setCurrentCardStatus(element.status, element.id);
 
         labelsLoader(element.labels, element.id);
 
@@ -191,6 +219,17 @@ currentTabAllCardLoader = async(id) =>{
     }
     else if(element.status === id){
         cardContainer.append(card);
+
+        setCurrentCardStatus(element.status, element.id);
+
+        labelsLoader(element.labels, element.id);
+
+        setPriorityStyle(element.priority, element.id);
+    }
+    else if(element.status === id){
+        cardContainer.append(card);
+
+        setCurrentCardStatus(element.status, element.id);
 
         labelsLoader(element.labels, element.id);
 
