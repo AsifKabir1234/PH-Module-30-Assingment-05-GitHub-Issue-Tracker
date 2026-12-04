@@ -105,11 +105,6 @@ labelsLoader = (arr, id) => {
 }
 
 
-// Set the current status to each card
-setCurrentCardStatus = (status, id) =>{
-    
-}
-
 
 // Priority Color Set Related 
 setPriorityStyle = (priority, id) =>{
@@ -133,6 +128,25 @@ setPriorityStyle = (priority, id) =>{
     }
 
     return;
+}
+
+setCurrentCardTopBorder = (status, id) =>{
+    let currentCardID = "card-";
+    currentCardID += id;
+
+    const currentCardElement = document.getElementById(currentCardID);
+
+    if(status === "open"){
+        currentCardElement.classList.add("border-t-8", "border-green-500")
+    }
+    else if(status === "closed"){
+        currentCardElement.classList.add("border-t-8", "border-red-600/80")
+    }
+
+    // console.log(currentCardElement);
+
+    // console.log(currentCardID);
+    // console.log(status, id);
 }
 
 
@@ -177,6 +191,8 @@ currentTabAllCardLoader = async(id) =>{
     allData.forEach(element =>{
         const card = document.createElement("div");
 
+        card.id = `card-${element.id}`;
+
         card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full", "rounded-xl");
 
         card.innerHTML = 
@@ -211,14 +227,7 @@ currentTabAllCardLoader = async(id) =>{
     if(id === "all"){
         cardContainer.append(card);
 
-        setCurrentCardStatus(element.status, element.id);
-
-        labelsLoader(element.labels, element.id);
-
-        setPriorityStyle(element.priority, element.id);
-    }
-    else if(element.status === id){
-        cardContainer.append(card);
+        setCurrentCardTopBorder(element.status, element.id);
 
         setCurrentCardStatus(element.status, element.id);
 
@@ -228,6 +237,19 @@ currentTabAllCardLoader = async(id) =>{
     }
     else if(element.status === id){
         cardContainer.append(card);
+
+        setCurrentCardTopBorder(element.status, element.id);
+
+        setCurrentCardStatus(element.status, element.id);
+
+        labelsLoader(element.labels, element.id);
+
+        setPriorityStyle(element.priority, element.id);
+    }
+    else if(element.status === id){
+        cardContainer.append(card);
+
+        setCurrentCardTopBorder(element.status, element.id);
 
         setCurrentCardStatus(element.status, element.id);
 
