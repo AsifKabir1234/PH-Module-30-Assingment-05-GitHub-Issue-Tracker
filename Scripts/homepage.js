@@ -31,14 +31,30 @@ tabButtonActiver = (id) =>{
 
 // Current Tab Details Loader - will get the name add will show the total 
 currentTabTotalNumberLoader = async(id) =>{
+    const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+    const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+    let openCount = 0, closedCount = 0;
+
+    allData.forEach(element => {
+        if(element.status === "open"){
+            openCount += 1;
+        }
+        else if(element.status === "closed"){
+            closedCount += 1;
+        }
+    })
+
+
     if(id === "all"){
-        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
-
-        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-        // console.log(allData, "Done");
-
         document.getElementById("current-tab-total-number").innerText = allData.length;
+    }
+    else if(id === "open"){
+        document.getElementById("current-tab-total-number").innerText = openCount;
+    }
+    else if(id === "closed"){
+        document.getElementById("current-tab-total-number").innerText = closedCount;
     }
 }
 // currentTabTotalNumberLoader("all");
@@ -73,148 +89,232 @@ labelsLoader = (arr, id) => {
 }
 
 
+
+
+// Updating - Updated - But still in test 
 currentTabAllCardLoader = async(id) =>{
+    const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+    const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+    const cardContainer = document.getElementById("card-container");
+
+    cardContainer.innerHTML = "";
+
+    allData.forEach(element =>{
+        const card = document.createElement("div");
+
+        card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+        card.innerHTML = 
+        `
+        <div class="flex justify-between items-center">
+            <img class="w-7" src="./assets/Open-Status.png" alt="">
+            <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+        </div>
+
+        <div class="space-y-2">
+            <h2 class="text-xl font-bold">${element.title}</h2>
+            <p>${element.description}</p>
+        </div>
+
+        <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+        </div>
+
+        <hr class="border-gray-400">
+
+        <div class="space-y-1">
+          <h2 class="text-lg text-black/60">Issue number <span id="issue-id">${element.id}</span> by <span id="author-name">${element.author}</span></h2>
+
+          <h2 class="text-lg text-black/60">Date : <span>1/15/2024</span></h2>
+        </div>
+        `
+
+    // console.log(card);
+
+
     if(id === "all"){
-        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
-
-        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-        // console.log(allData);
-
-        const cardContainer = document.getElementById("card-container");
-
-        cardContainer.innerHTML = "";
-
-        allData.forEach(element =>{
-            const card = document.createElement("div");
-
-            card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-            card.innerHTML = 
-            `
-            <div class="flex justify-between items-center">
-                <img class="w-7" src="./assets/Open-Status.png" alt="">
-                <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-            </div>
-
-            <div class="space-y-2">
-                <h2 class="text-xl font-bold">${element.title}</h2>
-                <p>${element.description}</p>
-            </div>
-
-            <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-            </div>
-            `
-
-        // console.log(card);
-
         cardContainer.append(card);
-            
-        })
 
-        allData.forEach(element =>{
-            labelsLoader(element.labels, element.id);
-        })
-        
+        labelsLoader(element.labels, element.id);
     }
-    else if(id === "open"){
-        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+    else if(element.status === id){
+        cardContainer.append(card);
 
-        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-        // console.log(allData);
-
-        const cardContainer = document.getElementById("card-container");
-
-        cardContainer.innerHTML = "";
-
-        allData.forEach(element =>{
-            const card = document.createElement("div");
-
-            card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-            card.innerHTML = 
-            `
-            <div class="flex justify-between items-center">
-                <img class="w-7" src="./assets/Open-Status.png" alt="">
-                <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-            </div>
-
-            <div class="space-y-2">
-                <h2 class="text-xl font-bold">${element.title}</h2>
-                <p>${element.description}</p>
-            </div>
-
-            <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-            </div>
-            `
-
-        // console.log(card);
-
-        if(element.status === "open"){
-            cardContainer.append(card);
-        }
-            
-        })
-
-        allData.forEach(element =>{
-            labelsLoader(element.labels, element.id);
-        })
+        labelsLoader(element.labels, element.id);
     }
-    else if(id === "closed"){
-        const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+    else if(element.status === id){
+        cardContainer.append(card);
 
-        const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-
-         // console.log(allData);
-
-        const cardContainer = document.getElementById("card-container");
-
-        cardContainer.innerHTML = "";
-
-        allData.forEach(element =>{
-            const card = document.createElement("div");
-
-            card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-            card.innerHTML = 
-            `
-            <div class="flex justify-between items-center">
-                <img class="w-7" src="./assets/Open-Status.png" alt="">
-                <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-            </div>
-
-            <div class="space-y-2">
-                <h2 class="text-xl font-bold">${element.title}</h2>
-                <p>${element.description}</p>
-            </div>
-
-            <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-            </div>
-            `
-
-        // console.log(card);
-
-        if(element.status === "closed"){
-           cardContainer.append(card);
-        }
-
-        // cardContainer.append(card);
-            
-        })
+        labelsLoader(element.labels, element.id);
     }
-    
-    
-
-
+            
+    })
     
 }
 
 currentTabAllCardLoader("all");
+
+
+
+
+
+// Original Code Below - It is replaced - but if any problems then i can recover from this - now testing phase
+
+
+// currentTabAllCardLoaderOld = async(id) =>{
+//     if(id === "all"){
+//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+//         // console.log(allData);
+
+//         const cardContainer = document.getElementById("card-container");
+
+//         cardContainer.innerHTML = "";
+
+//         allData.forEach(element =>{
+//             const card = document.createElement("div");
+
+//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+//             card.innerHTML = 
+//             `
+//             <div class="flex justify-between items-center">
+//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
+//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+//             </div>
+
+//             <div class="space-y-2">
+//                 <h2 class="text-xl font-bold">${element.title}</h2>
+//                 <p>${element.description}</p>
+//             </div>
+
+//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+//             </div>
+//             `
+
+//         // console.log(card);
+
+//         cardContainer.append(card);
+            
+//         })
+
+//         allData.forEach(element =>{
+//             labelsLoader(element.labels, element.id);
+//         })
+        
+//     }
+//     else if(id === "open"){
+//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+//         // console.log(allData);
+
+//         const cardContainer = document.getElementById("card-container");
+
+//         cardContainer.innerHTML = "";
+
+//         allData.forEach(element =>{
+//             const card = document.createElement("div");
+
+//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+//             card.innerHTML = 
+//             `
+//             <div class="flex justify-between items-center">
+//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
+//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+//             </div>
+
+//             <div class="space-y-2">
+//                 <h2 class="text-xl font-bold">${element.title}</h2>
+//                 <p>${element.description}</p>
+//             </div>
+
+//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+//             </div>
+//             `
+
+//         // console.log(card);
+
+//         if(element.status === "open"){
+//             cardContainer.append(card);
+
+//             labelsLoader(element.labels, element.id);
+//         }
+            
+//         })
+
+//         // allData.forEach(element =>{
+//         //     labelsLoader(element.labels, element.id);
+//         // })
+//     }
+//     else if(id === "closed"){
+//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
+
+//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
+
+
+//          // console.log(allData);
+
+//         const cardContainer = document.getElementById("card-container");
+
+//         cardContainer.innerHTML = "";
+
+//         allData.forEach(element =>{
+//             const card = document.createElement("div");
+
+//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
+
+//             card.innerHTML = 
+//             `
+//             <div class="flex justify-between items-center">
+//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
+//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+//             </div>
+
+//             <div class="space-y-2">
+//                 <h2 class="text-xl font-bold">${element.title}</h2>
+//                 <p>${element.description}</p>
+//             </div>
+
+//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
+               
+//             </div>
+//             `
+
+//         // console.log(card);
+
+//         if(element.status === "closed"){
+//            cardContainer.append(card);
+
+//            labelsLoader(element.labels, element.id);
+//         }
+
+//         // if(element.status === "open"){
+//         //     cardContainer.append(card);
+
+//         //     labelsLoader(element.labels, element.id);
+//         // }
+
+//         // cardContainer.append(card);
+            
+//         })
+//     }
+    
+    
+
+
+    
+// }
+
+// currentTabAllCardLoader("all");
 
 
 
@@ -224,9 +324,10 @@ document.getElementById("all-tab").addEventListener("click", () => {
 
     tabButtonActiver("all-tab");
 
+    currentTabAllCardLoader("all");
+
     currentTabTotalNumberLoader("all");
 
-    currentTabAllCardLoader("all");
 
 })
 
@@ -236,12 +337,16 @@ document.getElementById("open-tab").addEventListener("click", () => {
     tabButtonActiver("open-tab");
 
     currentTabAllCardLoader("open");
+
+    currentTabTotalNumberLoader("open");
 })
 
 document.getElementById("closed-tab").addEventListener("click", () => {
     tabButtonActiver("closed-tab");
 
     currentTabAllCardLoader("closed");
+
+    currentTabTotalNumberLoader("closed");
 })
 
 
