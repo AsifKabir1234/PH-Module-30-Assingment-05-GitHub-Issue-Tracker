@@ -74,7 +74,7 @@ labelsLoader = (arr, id) => {
     arr.forEach(element => {
         const label = document.createElement("p");
 
-        label.classList.add("bg-orange-300", "px-5", "py-1", "rounded-2xl");
+        label.classList.add("bg-orange-300", "px-5", "py-1", "rounded-2xl", "text-sm");
 
         label.innerText = element.toUpperCase();
 
@@ -86,6 +86,31 @@ labelsLoader = (arr, id) => {
 
     return;
 
+}
+
+
+// Priority Color Set Related 
+setPriorityStyle = (priority, id) =>{
+    let currentPriorityID = "card-priority-";
+    currentPriorityID += id;
+
+    // console.log(priority, currentPriorityID);
+
+    const select = document.getElementById(currentPriorityID);
+
+    // console.log(select);
+
+    if(priority === "high"){
+        select.classList.add("text-red-600", "bg-red-200");
+    }
+    else if(priority === "medium"){
+        select.classList.add("text-yellow-600", "bg-yellow-200/80");
+    }
+    else if(priority === "low"){
+        select.classList.add("text-purple-600", "bg-purple-300");
+    }
+
+    return;
 }
 
 
@@ -110,7 +135,7 @@ currentTabAllCardLoader = async(id) =>{
         `
         <div class="flex justify-between items-center">
             <img class="w-7" src="./assets/Open-Status.png" alt="">
-            <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
+            <h3 id="card-priority-${element.id}" class="font-semibold px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
         </div>
 
         <div class="space-y-2">
@@ -127,7 +152,7 @@ currentTabAllCardLoader = async(id) =>{
         <div class="space-y-1">
           <h2 class="text-lg text-black/60">Issue number <span id="issue-id">${element.id}</span> by <span id="author-name">${element.author}</span></h2>
 
-          <h2 class="text-lg text-black/60">Date : <span>1/15/2024</span></h2>
+          <h2 class="text-lg text-black/60">Date : <span>${element.createdAt.split("T")[0]}</span></h2>
         </div>
         `
 
@@ -138,16 +163,22 @@ currentTabAllCardLoader = async(id) =>{
         cardContainer.append(card);
 
         labelsLoader(element.labels, element.id);
+
+        setPriorityStyle(element.priority, element.id);
     }
     else if(element.status === id){
         cardContainer.append(card);
 
         labelsLoader(element.labels, element.id);
+
+        setPriorityStyle(element.priority, element.id);
     }
     else if(element.status === id){
         cardContainer.append(card);
 
         labelsLoader(element.labels, element.id);
+
+        setPriorityStyle(element.priority, element.id);
     }
             
     })
