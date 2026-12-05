@@ -130,6 +130,30 @@ setPriorityStyle = (priority, id) =>{
     return;
 }
 
+setModalPriorityStyle = (priority) =>{
+    const currentModalPriorityID = "modal-priority";
+
+    // console.log(priority, currentPriorityID);
+
+    const select = document.getElementById(currentModalPriorityID);
+    select.className = "";
+
+    // console.log(select);
+
+    if(priority === "high"){
+        // select.className = "";
+        select.classList.add("text-red-600", "bg-red-200", "px-3", "rounded-xl");
+    }
+    else if(priority === "medium"){
+        select.classList.add("text-yellow-600", "bg-yellow-200/80", "px-3", "rounded-xl");
+    }
+    else if(priority === "low"){
+        select.classList.add("text-purple-600", "bg-purple-300", "px-3", "rounded-xl");
+    }
+
+    return;
+}
+
 setCurrentCardTopBorder = (status, id) =>{
     let currentCardID = "card-";
     currentCardID += id;
@@ -140,7 +164,7 @@ setCurrentCardTopBorder = (status, id) =>{
         currentCardElement.classList.add("border-t-8", "border-green-500")
     }
     else if(status === "closed"){
-        currentCardElement.classList.add("border-t-8", "border-red-600/80")
+        currentCardElement.classList.add("border-t-8", "border-violet-500")
     }
 
     // console.log(currentCardElement);
@@ -176,6 +200,50 @@ setCurrentCardStatus = (status, id) =>{
 }
 
 
+// {
+//     "id": 1,
+//     "title": "Fix navigation menu on mobile devices",
+//     "description": "The navigation menu doesn't collapse properly on mobile devices. Need to fix the responsive behavior.",
+//     "status": "open",
+//     "labels": [
+//         "bug",
+//         "help wanted"
+//     ],
+//     "priority": "high",
+//     "author": "john_doe",
+//     "assignee": "jane_smith",
+//     "createdAt": "2024-01-15T10:30:00Z",
+//     "updatedAt": "2024-01-15T10:30:00Z"
+// }
+
+
+
+showIssueDetails = async(id) =>{
+    let url = "https://phi-lab-server.vercel.app/api/v1/lab/issue/";
+
+    url += id;
+
+    const fullDetails = await fetch(url).then(res => res.json()).then(data => data.data);
+
+    console.log(fullDetails);
+
+    document.getElementById("modal-title").innerText = fullDetails.title;
+    document.getElementById("modal-status").innerText = fullDetails.status.toUpperCase();
+    document.getElementById("modal-update").innerText = fullDetails.updatedAt.split("T")[0];
+    labelsLoader(fullDetails.labels, "modal");
+    document.getElementById("modal-description").innerText = fullDetails.description;
+    document.getElementById("modal-assignee").innerText = fullDetails.assignee;
+    document.getElementById("modal-priority").innerText = fullDetails.priority.toUpperCase();
+
+    setModalPriorityStyle(fullDetails.priority);
+
+
+
+
+    document.getElementById("my_modal_5").showModal();
+
+    return;
+}
 
 
 // Updating - Updated - But still in test phase
@@ -193,7 +261,7 @@ currentTabAllCardLoader = async(id) =>{
 
         card.id = `card-${element.id}`;
 
-        card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full", "rounded-xl");
+        card.classList.add("card", "space-y-5", "p-5",  "bg-sky-200", "h-full", "rounded-xl");
 
         card.innerHTML = 
         `
@@ -257,13 +325,18 @@ currentTabAllCardLoader = async(id) =>{
 
         setPriorityStyle(element.priority, element.id);
     }
+
+    card.addEventListener("click", () =>{
+        showIssueDetails(element.id);
+    })
             
     })
+
+    
     
 }
 
 currentTabAllCardLoader("all");
-
 
 
 

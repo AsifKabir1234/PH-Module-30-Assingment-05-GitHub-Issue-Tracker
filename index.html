@@ -89,6 +89,10 @@
       
     </section>
 
+    <div class="flex justify-center">
+      <button class="btn btn-primary" onclick="my_modal_5.showModal()">open modal</button>
+    </div>
+
 
     <!-- Tabs Related -->
     <section id="tabs" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center rounded-2xl hidden">
@@ -118,6 +122,7 @@
 
 
 
+    <!-- Card Container Related -->
     <section id="card-container" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4 rounded-2xl hidden">
 
       
@@ -144,6 +149,44 @@
     </section>
 
 
+    <!-- Modal Related -->
+    <!-- Open the modal using ID.showModal() method -->
+    
+    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+      
+      <div class="modal-box">
+        <h3 id="modal-title" class="text-3xl font-bold my-3">Fix broken image uploads!</h3>
+        <div class="flex items-center gap-7 mb-3">
+          <p id="modal-status" class="px-2 text-white bg-green-600 rounded-full">Opened</p>
+          <ul class="flex items-center gap-7">
+            <li class="list-disc">Opened by Asif Kabir</li>
+            <li id="modal-update" class="list-disc">10/12/2026</li>
+          </ul>
+        </div>
+
+        <div id="all-labels-modal" class="flex flex-wrap gap-4 my-4">
+          
+        </div>
+
+        <div class="mb-10 mt-6">
+          <p id="modal-description"></p>
+        </div>
+
+        <div class="flex items-center gap-20">
+          <p>Assignee : <span id="modal-assignee" class="text-violet-700 font-bold"></span></p>
+          <p>Priority : <span id="modal-priority"></span></p>
+        </div>
+
+        <div class="modal-action">
+          <form method="dialog">
+            <!-- if there is a button in form, it will close the modal -->
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+
 
     <!-- Tempory - it should be remove later -->
     <section id="card-container-extra" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4 hidden">
@@ -161,7 +204,7 @@
           <p class="text-black/70">The navigation menu doesn't collapse properly on mobile devices...</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="space-y-2">
           <p class="font font-semibold text-t bg-teal-500/70 px-5 py-1 rounded-2xl">DOCUMENTATION</p>
           <p class="bg-orange-300 px-5 py-1 rounded-2xl">HELP WANTED</p>
         </div>
