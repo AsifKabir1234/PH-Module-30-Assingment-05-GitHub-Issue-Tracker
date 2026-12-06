@@ -8,7 +8,11 @@
     <title>GitHub Issue Tracker</title>
 
     <!-- FavIcon -->
-    <link rel="shortcut icon" href="./assets/github-logo.png" type="image/x-icon">
+    <link
+      rel="shortcut icon"
+      href="./assets/github-logo.png"
+      type="image/x-icon"
+    />
 
     <!-- Daisy UI and Tailwind CSS CDN -->
     <link
@@ -40,7 +44,7 @@
   </head>
   <body>
     <!-- Login Page Related -->
-    <section id="login-page" class="w-2/7 mx-auto my-auto mt-20 hidden">
+    <section id="login-page" class="w-2/7 mx-auto my-auto mt-20">
       <fieldset
         class="fieldset bg-base-200 border-base-300 rounded-box border p-10 space-y-2"
       >
@@ -66,66 +70,99 @@
           placeholder="Password"
         />
 
-        <button id="login-btn" class="btn btn-primary mt-4">Login</button>
+        <button id="login-btn" class="btn btn-primary mt-4">Sign In</button>
+
+        <div class="flex justify-center items-center">
+          <hr class="w-4/9 bg-green-700">
+          <h2 class="text-xl p-4">OR</h2>
+          <hr class="w-4/9 bg-green-700">
+        </div>
+
+        <div class="flex flex-col justify-center items-center">
+          <h2 class="text-lg font-semibold text-black/50">Demo Credentials :</h2>
+          <br>
+          <h2 class="text-lg font-semibold">Username : admin </h2>
+          <h2 class="text-lg font-semibold">Password : admin123</h2>
+        </div>
       </fieldset>
     </section>
 
-    
     <!-- Nav Related -->
     <section id="nav" class="common-part bg-base-300 mb-10 hidden">
-
       <!-- Navbar Related -->
       <div class="navbar flex justify-between items-center px-10 py-5">
         <div class="left flex justify-center items-center gap-2">
-          <img class="w-[50px]" src="./assets/github-logo.png" alt="">
+          <img class="w-[50px]" src="./assets/github-logo.png" alt="" />
           <h2 class="text-xl font-bold">GitHub Issues Tracker</h2>
         </div>
 
         <div class="rightf flex items-center gap-3">
-          <input class="w-100 p-2" type="text" placeholder="Search issues...">
+          <input
+            id="search-input"
+            class="w-100 p-2"
+            type="text"
+            placeholder="Search issues..."
+          />
           <button class="btn btn-primary">New Issue</button>
         </div>
       </div>
-      
     </section>
 
-    <div class="flex justify-center">
-      <button class="btn btn-primary" onclick="my_modal_5.showModal()">open modal</button>
-    </div>
-
-
     <!-- Tabs Related -->
-    <section id="tabs" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center rounded-2xl hidden">
+    <section
+      id="tabs"
+      class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center rounded-2xl hidden"
+    >
       <div class="flex gap-5">
-        <button id="all-tab" class="active text-xl btn btn-primary px-8 py-2 rounded-lg">All</button>
-        <button id="open-tab" class="active text-xl btn px-8 py-2 rounded-lg">Open</button>
-        <button id="closed-tab" class="active text-xl btn px-8 py-2 rounded-lg">Closed</button>
+        <button
+          id="all-tab"
+          class="active text-xl btn btn-primary px-8 py-2 rounded-lg"
+        >
+          All
+        </button>
+        <button id="open-tab" class="active text-xl btn px-8 py-2 rounded-lg">
+          Open
+        </button>
+        <button id="closed-tab" class="active text-xl btn px-8 py-2 rounded-lg">
+          Closed
+        </button>
       </div>
     </section>
 
-
     <!-- Current Tab Details Related -->
-    <section id="current-tab" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center rounded-2xl hidden">
+    <section
+      id="current-tab"
+      class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center rounded-2xl hidden"
+    >
       <div class="flex items-center gap-3">
-        <img class="w-12" src="./assets/Aperture.png" alt="">
+        <img class="w-12" src="./assets/Aperture.png" alt="" />
         <div class="space-y-1">
-          <h2 class="text-2xl font-bold"><span id="current-tab-total-number">50</span> Issues</h2>
+          <h2 class="text-2xl font-bold">
+            <span id="current-tab-total-number">50</span> Issues
+          </h2>
           <p>Track and manage your project issues</p>
         </div>
       </div>
 
       <div class="flex items-center gap-5">
-        <p class="text-lg font-semibold">Open</p>
-        <p class="text-lg font-semibold">Closed</p>
+        <ul class="flex gap-3 text-lg font-semibold">
+          <li class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-success"></span>
+            Open
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-purple-700"></span>
+            Closed
+          </li>
+        </ul>
       </div>
     </section>
 
-
-
     <!-- Card Container Related -->
-    <section id="card-container" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4 rounded-2xl hidden">
-
-      
+    <section
+      id="card-container"
+      class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4 rounded-2xl hidden"
+    >
       <!-- <div class="space-y-5 p-5 bg-sky-200">
 
         <div class="flex justify-between items-center">
@@ -144,85 +181,54 @@
         </div>
 
       </div> -->
-
-
     </section>
-
 
     <!-- Modal Related -->
     <!-- Open the modal using ID.showModal() method -->
-    
+
     <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-      
-      <div class="modal-box">
-        <h3 id="modal-title" class="text-3xl font-bold my-3">Fix broken image uploads!</h3>
+      <div class="modal-box bg-sky-200">
+        <h3 id="modal-title" class="text-3xl font-bold my-3">
+          Fix broken image uploads!
+        </h3>
         <div class="flex items-center gap-7 mb-3">
-          <p id="modal-status" class="px-2 text-white bg-green-600 rounded-full">Opened</p>
+          <p
+            id="modal-status"
+            class="px-2 text-white bg-green-600 rounded-full"
+          >
+            Opened
+          </p>
           <ul class="flex items-center gap-7">
             <li class="list-disc">Opened by Asif Kabir</li>
             <li id="modal-update" class="list-disc">10/12/2026</li>
           </ul>
         </div>
 
-        <div id="all-labels-modal" class="flex flex-wrap gap-4 my-4">
-          
-        </div>
+        <div id="all-labels-modal" class="flex flex-wrap gap-4 my-4"></div>
 
         <div class="mb-10 mt-6">
           <p id="modal-description"></p>
         </div>
 
         <div class="flex items-center gap-20">
-          <p>Assignee : <span id="modal-assignee" class="text-violet-700 font-bold"></span></p>
+          <p>
+            Assignee :
+            <span id="modal-assignee" class="text-violet-700 font-bold"></span>
+          </p>
           <p>Priority : <span id="modal-priority"></span></p>
         </div>
 
         <div class="modal-action">
           <form method="dialog">
             <!-- if there is a button in form, it will close the modal -->
-            <button class="btn">Close</button>
+            <button class="btn btn-error outline-none">Close</button>
           </form>
         </div>
       </div>
     </dialog>
 
-
-
-    <!-- Tempory - it should be remove later -->
-    <section id="card-container-extra" class="w-11/12 mx-auto bg-base-300 p-5 mb-10 flex justify-between items-center grid grid-cols-4 gap-4 hidden">
-
-      
-      <div id="card-${element.id}" class="space-y-5 p-5 bg-sky-200 rounded-2xl border-t-10 border-red-700">
-
-        <div id="card-top-1" class="flex justify-between items-center">
-          <img class="w-7" src="./assets/Closed- Status .png" alt="">
-          <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">HIGH</h3>
-        </div>
-
-        <div class="space-y-2">
-          <h2 class="text-xl font-bold">Fix navigation menu on mobile devices</h2>
-          <p class="text-black/70">The navigation menu doesn't collapse properly on mobile devices...</p>
-        </div>
-
-        <div class="space-y-2">
-          <p class="font font-semibold text-t bg-teal-500/70 px-5 py-1 rounded-2xl">DOCUMENTATION</p>
-          <p class="bg-orange-300 px-5 py-1 rounded-2xl">HELP WANTED</p>
-        </div>
-
-        <hr class="border-gray-400">
-
-        <div class="space-y-1">
-          <h2 class="text-lg text-black/60">Issue number <span id="issue-id" class="text-fuchsia-600 font-bold">1</span> by <span id="author-name" class="text-fuchsia-600
-             font-bold">John_Doe</span></h2>
-
-          <h2 class="text-lg text-black/60">Date : <span class="font-semibold text-emerald-500">1/15/2024</span></h2>
-        </div>
-
-      </div>
-
-
-    </section>
-
+   
+    
 
     <script src="./Scripts/login.js"></script>
     <script src="./Scripts/homepage.js"></script>

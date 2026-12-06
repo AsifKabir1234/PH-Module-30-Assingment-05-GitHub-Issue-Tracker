@@ -7,7 +7,7 @@ loadCommonPage = () => {
 }
 
 // Remove this function and hidden from the login related section. this is temporary
-loadCommonPage();
+// loadCommonPage();
 
 
 // it will get the id of the clicked button and will make it primary
@@ -225,25 +225,23 @@ showIssueDetails = async(id) =>{
 
     const fullDetails = await fetch(url).then(res => res.json()).then(data => data.data);
 
-    console.log(fullDetails);
+    // console.log(fullDetails);
 
     document.getElementById("modal-title").innerText = fullDetails.title;
     document.getElementById("modal-status").innerText = fullDetails.status.toUpperCase();
     document.getElementById("modal-update").innerText = fullDetails.updatedAt.split("T")[0];
     labelsLoader(fullDetails.labels, "modal");
     document.getElementById("modal-description").innerText = fullDetails.description;
-    document.getElementById("modal-assignee").innerText = fullDetails.assignee;
+    document.getElementById("modal-assignee").innerText = fullDetails.assignee ? fullDetails.assignee : "Not Assigned Yet";
     document.getElementById("modal-priority").innerText = fullDetails.priority.toUpperCase();
 
     setModalPriorityStyle(fullDetails.priority);
-
-
-
 
     document.getElementById("my_modal_5").showModal();
 
     return;
 }
+
 
 
 // Updating - Updated - But still in test phase
@@ -331,172 +329,10 @@ currentTabAllCardLoader = async(id) =>{
     })
             
     })
-
-    
     
 }
 
 currentTabAllCardLoader("all");
-
-
-
-
-// Original Code Below - It is replaced - but if any problems then i can recover from this - now testing phase
-
-
-// currentTabAllCardLoaderOld = async(id) =>{
-//     if(id === "all"){
-//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
-
-//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-//         // console.log(allData);
-
-//         const cardContainer = document.getElementById("card-container");
-
-//         cardContainer.innerHTML = "";
-
-//         allData.forEach(element =>{
-//             const card = document.createElement("div");
-
-//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-//             card.innerHTML = 
-//             `
-//             <div class="flex justify-between items-center">
-//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
-//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-//             </div>
-
-//             <div class="space-y-2">
-//                 <h2 class="text-xl font-bold">${element.title}</h2>
-//                 <p>${element.description}</p>
-//             </div>
-
-//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-//             </div>
-//             `
-
-//         // console.log(card);
-
-//         cardContainer.append(card);
-            
-//         })
-
-//         allData.forEach(element =>{
-//             labelsLoader(element.labels, element.id);
-//         })
-        
-//     }
-//     else if(id === "open"){
-//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
-
-//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-//         // console.log(allData);
-
-//         const cardContainer = document.getElementById("card-container");
-
-//         cardContainer.innerHTML = "";
-
-//         allData.forEach(element =>{
-//             const card = document.createElement("div");
-
-//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-//             card.innerHTML = 
-//             `
-//             <div class="flex justify-between items-center">
-//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
-//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-//             </div>
-
-//             <div class="space-y-2">
-//                 <h2 class="text-xl font-bold">${element.title}</h2>
-//                 <p>${element.description}</p>
-//             </div>
-
-//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-//             </div>
-//             `
-
-//         // console.log(card);
-
-//         if(element.status === "open"){
-//             cardContainer.append(card);
-
-//             labelsLoader(element.labels, element.id);
-//         }
-            
-//         })
-
-//         // allData.forEach(element =>{
-//         //     labelsLoader(element.labels, element.id);
-//         // })
-//     }
-//     else if(id === "closed"){
-//         const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
-
-//         const allData = await fetch(url).then(res => res.json()).then(data => (data.data));
-
-
-//          // console.log(allData);
-
-//         const cardContainer = document.getElementById("card-container");
-
-//         cardContainer.innerHTML = "";
-
-//         allData.forEach(element =>{
-//             const card = document.createElement("div");
-
-//             card.classList.add("space-y-5", "p-5",  "bg-sky-200", "h-full");
-
-//             card.innerHTML = 
-//             `
-//             <div class="flex justify-between items-center">
-//                 <img class="w-7" src="./assets/Open-Status.png" alt="">
-//                 <h3 class="text-red-600 bg-red-200 px-5 py-1 rounded-xl">${element.priority.toUpperCase()}</h3>
-//             </div>
-
-//             <div class="space-y-2">
-//                 <h2 class="text-xl font-bold">${element.title}</h2>
-//                 <p>${element.description}</p>
-//             </div>
-
-//             <div id="all-labels-${element.id}" class="flex flex-wrap items-center gap-3">
-               
-//             </div>
-//             `
-
-//         // console.log(card);
-
-//         if(element.status === "closed"){
-//            cardContainer.append(card);
-
-//            labelsLoader(element.labels, element.id);
-//         }
-
-//         // if(element.status === "open"){
-//         //     cardContainer.append(card);
-
-//         //     labelsLoader(element.labels, element.id);
-//         // }
-
-//         // cardContainer.append(card);
-            
-//         })
-//     }
-    
-    
-
-
-    
-// }
-
-// currentTabAllCardLoader("all");
-
 
 
 

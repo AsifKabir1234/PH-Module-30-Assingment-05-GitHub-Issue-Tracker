@@ -9,7 +9,7 @@ document.getElementById("login-btn").addEventListener("click", () =>{
     const username = getTextFromInputByID("username");
     const password = getTextFromInputByID("password");
 
-    if(username === 'admin' && password === 'admin123'){
+    if(username.trim() === 'admin' && password.trim() === 'admin123'){
         document.getElementById("login-page").classList.add("hidden");
 
         loadCommonPage();
